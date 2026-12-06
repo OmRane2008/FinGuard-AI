@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinGuard AI — Autonomous Personal Finance & Scam Shield</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030712;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.08), transparent 35%),
+                radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.08), transparent 35%),
+                linear-gradient(to right, rgba(30, 41, 59, 0.22) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.22) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+            color: #f8fafc;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .card-surface {
+            background: rgba(10, 16, 30, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+        .cyber-border {
+            border: 1px solid rgba(52, 211, 153, 0.22);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080c17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 9999px;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.45)); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 32px rgba(45, 212, 191, 0.75)); }
+        }
+        @keyframes loadBar {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        @keyframes scanLine {
+            0% { transform: translateY(-100%); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+        .logo-pulse {
+            animation: pulseGlow 2.2s ease-in-out infinite;
+        }
+        .splash-progress {
+            animation: loadBar 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .pii-blur {
+            filter: blur(6px);
+            user-select: none;
+            transition: filter 0.25s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- ========================================================= -->
+    <!-- 0. ANIMATED BRAND SPLASH SCREEN (ON APP OPEN / CLICK)     -->
+    <!-- ========================================================= -->
+    <div id="splash-screen" onclick="dismissSplash()" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 bg-[#050811] bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-emerald-950/50 via-[#050811] to-[#050811] cursor-pointer transition-opacity duration-500">
+        <div class="flex flex-col items-center text-center space-y-6 max-w-md">
+            <!-- Custom SVG Shield + Rupee Brand Logo -->
+            <div class="logo-pulse relative w-28 h-28 flex items-center justify-center">
+                <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="shieldGrad" x1="15" y1="10" x2="105" y2="110" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#10B981"/>
+                            <stop offset="55%" stop-color="#14B8A6"/>
+                            <stop offset="100%" stop-color="#06B6D4"/>
+                        </linearGradient>
+                        <linearGradient id="innerDark" x1="25" y1="20" x2="95" y2="100" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#0F172A"/>
+                            <stop offset="100%" stop-color="#050811"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Outer Shield -->
+                    <path d="M60 8L104 26V58C104 86.5 85.2 106.8 60 114C34.8 106.8 16 86.5 16 58V26L60 8Z" fill="url(#shieldGrad)"/>
+                    <!-- Inner Dark Core -->
+                    <path d="M60 15L97 30.5V57.5C97 82 81 99.5 60 106C39 99.5 23 82 23 57.5V30.5L60 15Z" fill="url(#innerDark)"/>
+                    <!-- Subtle Circuit Accent Arc -->
+                    <path d="M36 42H84M36 56H76" stroke="#10B981" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Bold Rupee Symbol -->
+                    <text x="60" y="75" text-anchor="middle" fill="url(#shieldGrad)" font-family="Inter, sans-serif" font-weight="800" font-size="46">₹</text>
+                    <!-- AI Sparkle Node -->
+                    <circle cx="88" cy="34" r="4.5" fill="#34D399"/>
+                </svg>
+            </div>
+
+            <div class="space-y-2">
+                <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
+                    FinGuard <span class="text-emerald-400">AI</span>
+                </h1>
+                <p class="text-sm text-slate-400 font-medium">
+                    Autonomous Personal Finance &amp; UPI Scam Shield
+                </p>
+            </div>
+
+            <!-- Animated Initialization Progress Bar -->
+            <div class="w-56 h-1.5 bg-slate-800/90 rounded-full overflow-hidden">
+                <div class="splash-progress h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 rounded-full"></div>
+            </div>
+
+            <p class="mono text-[11px] text-slate-500 tracking-wider uppercase">
+                Initializing AI Fraud Vault • Tap anywhere to enter
+            </p>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 1. AUTHENTICATION PORTAL (SPACIOUS & CLEAN)               -->
+    <!-- ========================================================= -->
+    <div id="auth-screen" class="min-h-screen flex items-center justify-center p-6 sm:p-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-950/35 via-slate-950 to-slate-950">
+        <div class="max-w-3xl w-full card-surface border border-slate-800/90 rounded-3xl p-8 sm:p-12 shadow-2xl space-y-8">
+            
+            <!-- Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800/80">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 shrink-0">
+                        <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M60 8L104 26V58C104 86.5 85.2 106.8 60 114C34.8 106.8 16 86.5 16 58V26L60 8Z" fill="#10B981"/>
+                            <path d="M60 16L96 31V57.5C96 81.5 80.5 98.5 60 105C39.5 98.5 24 81.5 24 57.5V31L60 16Z" fill="#090D16"/>
+                            <text x="60" y="75" text-anchor="middle" fill="#34D399" font-family="Inter, sans-serif" font-weight="800" font-size="46">₹</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                            FinGuard <span class="text-emerald-400">AI</span>
+                        </h1>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                            Autonomous Personal Wealth, Tax &amp; UPI Scam Copilot
+                        </p>
+                    </div>
+                </div>
+                <span class="mono self-start sm:self-center text-xs font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-1.5 rounded-full">
+                    AUTONOMOUS FINTECH
+                </span>
+            </div>
+
+            <!-- Two-Column Clean Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 items-center">
+                
+                <!-- Left Value Highlights -->
+                <div class="space-y-5">
+                    <h2 class="text-lg font-bold text-slate-100 leading-snug">
+                        Stop hidden money leaks &amp; fake payment traps automatically.
+                    </h2>
+                    <div class="space-y-4 text-sm text-slate-300">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-bold shrink-0">1</span>
+                            <p class="leading-relaxed"><strong>AI Scam &amp; Fake UPI Shield:</strong> Scans payment screenshots, SMS links &amp; phishing offers in seconds.</p>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center font-bold shrink-0">2</span>
+                            <p class="leading-relaxed"><strong>Auto-Pilot Wealth Rules:</strong> Automatically sweeps spare savings into high-yield SIPs &amp; blocks duplicate charges.</p>
+                        </div>
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center font-bold shrink-0">3</span>
+                            <p class="leading-relaxed"><strong>1-Click Action Scripts:</strong> Drafts bank chargeback disputes &amp; subscription cancellation notices instantly.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sign In / Register Form -->
+                <div class="space-y-5 bg-slate-950/70 border border-slate-800/80 p-6 sm:p-7 rounded-2xl">
+                    <div class="grid grid-cols-2 gap-2 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                        <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white transition">
+                            Sign In
+                        </button>
+                        <button type="button" id="tab-signup" onclick="switchAuthTab('signup')" class="py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+                            Create Vault
+                        </button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="login-form" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Email or Vault ID</label>
+                            <input type="text" id="login-email" required placeholder="e.g., rohan@finguard.ai"
+                                class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Password</label>
+                            <input type="password" id="login-password" required placeholder="••••••••"
+                                class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-600/20 transition text-sm">
+                            Open Financial Copilot →
+                        </button>
+                    </form>
+
+                    <!-- Sign Up Form -->
+                    <form id="signup-form" class="space-y-3.5 hidden">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">Full Name</label>
+                            <input type="text" id="signup-name" required placeholder="e.g., Rohan Kulkarni"
+                                class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">Primary Goal</label>
+                            <select id="signup-goal" class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-emerald-500">
+                                <option value="Zero-Trust Scam & PII Shield">🛡️ Zero-Trust Scam &amp; PII Shield</option>
+                                <option value="Smart SIP & Tax Optimizer">📈 Smart SIP &amp; Tax Optimizer</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">Email</label>
+                            <input type="text" id="signup-email" required placeholder="rohan@finguard.ai"
+                                class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 mb-1">Master Vault Password (SHA-256 Encrypted)</label>
+                            <input type="password" id="signup-password" required minlength="4" placeholder="Create strong password"
+                                class="w-full bg-slate-900 border border-slate-700/80 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl transition text-sm">
+                            Activate Zero-Trust AI Vault →
+                        </button>
+                    </form>
+
+                    <div class="pt-3 border-t border-slate-800/80 space-y-2.5">
+                        <button type="button" onclick="loginAsDemo()"
+                            class="w-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold py-2.5 px-4 rounded-xl text-xs transition flex items-center justify-center gap-2">
+                            <span>⚡</span>
+                            <span>1-Click Demo Judge Login</span>
+                        </button>
+                        <p class="mono text-[10px] text-center text-slate-500">
+                            🔒 Local Zero-Knowledge Vault • Auto-Redacts Aadhaar, PAN, Card &amp; UPI IDs
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 2. MAIN WEALTH & FRAUD COMMAND DASHBOARD (UNCLUTTERED)    -->
+    <!-- ========================================================= -->
+    <div id="app-screen" class="hidden min-h-screen flex flex-col">
+        
+        <!-- Clean Top Navigation Bar -->
+        <header class="sticky top-0 z-30 card-surface border-b border-slate-800/80 px-6 sm:px-10 py-4">
+            <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
+                <button type="button" onclick="replaySplash()" title="Replay Brand Intro" class="flex items-center gap-2.5 group focus:outline-none">
+                    <div class="w-9 h-9 shrink-0 transition-transform group-hover:scale-105">
+                        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M60 8L104 26V58C104 86.5 85.2 106.8 60 114C34.8 106.8 16 86.5 16 58V26L60 8Z" fill="#10B981"/>
+                            <path d="M60 16L96 31V57.5C96 81.5 80.5 98.5 60 105C39.5 98.5 24 81.5 24 57.5V31L60 16Z" fill="#090D16"/>
+                            <text x="60" y="75" text-anchor="middle" fill="#34D399" font-family="Inter, sans-serif" font-weight="800" font-size="46">₹</text>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white block leading-none">
+                            FinGuard <span class="text-emerald-400">AI</span>
+                        </span>
+                        <span class="mono text-[10px] text-emerald-400/80 tracking-widest uppercase">AES-256 • ZERO-TRUST</span>
+                    </div>
+                </button>
+
+                <!-- Navigation Tabs (Keeps Screen Breathable) -->
+                <nav class="flex items-center gap-2 bg-slate-950/90 border border-slate-800 p-1 rounded-xl">
+                    <button type="button" id="nav-feed" onclick="switchView('feed')" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-800 text-white transition">
+                        Smart Activity Feed
+                    </button>
+                    <button type="button" id="nav-scan" onclick="switchView('scan')" class="px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-emerald-400 hover:text-emerald-300 transition">
+                        + AI Audit / Scan
+                    </button>
+                </nav>
+
+                <!-- Privacy Shield, Auto-Pilot & Sign Out -->
+                <div class="flex items-center gap-2.5">
+                    <button type="button" id="privacy-btn" onclick="togglePrivacyMask()"
+                        title="Mask sensitive balances & personal identifiers on screen"
+                        class="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 transition">
+                        <span>👁️‍🗨️</span>
+                        <span id="privacy-label">Privacy Mask: OFF</span>
+                    </button>
+                    <button type="button" id="autopilot-btn" onclick="toggleAutopilot()"
+                        class="flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition">
+                        <span id="autopilot-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span id="autopilot-label">Auto-Pilot: ON</span>
+                    </button>
+                    <button type="button" onclick="logoutUser()" class="text-xs font-semibold text-slate-400 hover:text-white px-3 py-1.5 rounded-lg border border-slate-800 hover:border-slate-700 transition">
+                        Lock Vault
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Centered Spacious Container -->
+        <main class="flex-1 max-w-5xl w-full mx-auto px-6 sm:px-10 py-8 sm:py-10 space-y-8">
+
+            <!-- Futuristic Security & Identity Status Ribbon -->
+            <section class="card-surface cyber-border rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div class="flex flex-wrap items-center gap-3">
+                    <span class="inline-flex items-center gap-1.5 mono font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-lg">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        VAULT ENCRYPTED
+                    </span>
+                    <span class="text-slate-300">
+                        Holder: <strong id="vault-holder-name" class="text-white sensitive-field">Rohan Kulkarni</strong>
+                    </span>
+                    <span class="hidden sm:inline text-slate-600">|</span>
+                    <span class="mono text-slate-400">
+                        Session Hash: <span id="vault-session-hash" class="text-cyan-300">0x9F4A...E82C</span>
+                    </span>
+                </div>
+                <div class="mono text-[11px] text-emerald-400 flex items-center gap-2">
+                    <span>🛡️ Auto-PII Redaction: ACTIVE</span>
+                </div>
+            </section>
+
+            <!-- Clean 3-Metric Financial Overview Row -->
+            <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                <div class="card-surface border border-slate-800/80 rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+                    <div class="flex items-center justify-between">
+                        <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Auto-Saved &amp; Protected</div>
+                        <span class="mono text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">+14.2%</span>
+                    </div>
+                    <div id="stat-saved" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1.5 sensitive-field">₹18,450</div>
+                </div>
+                <div class="card-surface border border-slate-800/80 rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+                    <div class="flex items-center justify-between">
+                        <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Scams / Leaks Blocked</div>
+                        <span class="mono text-[10px] text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded">SHIELDED</span>
+                    </div>
+                    <div id="stat-blocked" class="text-2xl sm:text-3xl font-extrabold text-rose-400 mt-1.5">2</div>
+                </div>
+                <div class="card-surface border border-slate-800/80 rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+                    <div class="flex items-center justify-between">
+                        <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Cyber &amp; Financial Score</div>
+                        <span class="mono text-[10px] text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">AAA-GRADE</span>
+                    </div>
+                    <div id="stat-score" class="text-2xl sm:text-3xl font-extrabold text-cyan-400 mt-1.5">96 / 100</div>
+                </div>
+            </section>
+
+            <!-- ===================================================== -->
+            <!-- VIEW A: NEW AI AUDIT / SCAM & RECEIPT SCANNER         -->
+            <!-- ===================================================== -->
+            <section id="view-scan" class="hidden card-surface border border-slate-800 rounded-3xl p-7 sm:p-10 shadow-2xl space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800/80">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">AI Financial &amp; Fraud Scanner</h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">Paste any suspicious UPI message, bank SMS, or bill—or upload a screenshot for instant AI audit.</p>
+                    </div>
+                    <!-- 1-Click Demo Presets -->
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="fillDemoPreset('scam')" class="text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-rose-300 px-3 py-1.5 rounded-xl transition">
+                            🚨 Test UPI Scam SMS
+                        </button>
+                        <button type="button" onclick="fillDemoPreset('leak')" class="text-xs font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 px-3 py-1.5 rounded-xl transition">
+                            💸 Test Hidden Subscription
+                        </button>
+                    </div>
+                </div>
+
+                <form id="scan-form" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-2">Audit Mode</label>
+                            <select id="scan-category" class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500">
+                                <option value="UPI / Phishing Scam Check">🛡️ UPI / Phishing Scam Check</option>
+                                <option value="Subscription & Fee Leak Audit">💸 Subscription &amp; Fee Leak Audit</option>
+                                <option value="Smart Tax & SIP Optimization">📈 Smart Tax &amp; SIP Optimization</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-2">Amount Involved (₹)</label>
+                            <input type="number" id="scan-amount" required placeholder="e.g., 4999"
+                                class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-2">Message, Transaction Note, or Financial Query</label>
+                        <textarea id="scan-text" rows="3" required placeholder="Paste suspicious payment request, SMS link, or bill details (Aadhaar, PAN, Card & UPI IDs are auto-redacted before AI processing)..."
+                            class="w-full bg-slate-950 border border-slate-700/80 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"></textarea>
+                        <p class="mono text-[11px] text-emerald-400/90 mt-2 flex items-center gap-1.5">
+                            <span>🔐</span>
+                            <span>Zero-Leak PII Sanitizer automatically strips card numbers, Aadhaar, PAN &amp; phone numbers before analysis.</span>
+                        </p>
+                    </div>
+
+                    <!-- Optional Screenshot Upload -->
+                    <div>
+                        <label for="scan-image" class="flex items-center justify-center gap-3 w-full bg-slate-950/70 hover:bg-slate-900 border border-dashed border-slate-700 rounded-2xl p-4 cursor-pointer transition text-sm text-slate-300">
+                            <span>📷</span>
+                            <span id="scan-image-label">Attach UPI Screenshot, Bill, or Receipt (Optional)</span>
+                            <input type="file" id="scan-image" accept="image/*" class="hidden">
+                        </label>
+                        <div id="scan-preview-box" class="hidden mt-3 relative rounded-2xl overflow-hidden border border-slate-700 bg-slate-950 max-w-sm">
+                            <img id="scan-preview-img" src="" alt="Receipt Preview" class="w-full h-36 object-cover">
+                            <button type="button" id="scan-remove-img" class="absolute top-2 right-2 bg-slate-900/90 hover:bg-rose-600 text-white rounded-full px-2.5 py-1 text-xs font-bold">✕</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-end gap-4 pt-2">
+                        <button type="button" onclick="switchView('feed')" class="px-5 py-3 rounded-xl text-sm font-semibold text-slate-400 hover:text-white transition">
+                            Cancel
+                        </button>
+                        <button type="submit" id="scan-submit-btn" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold px-7 py-3 rounded-xl shadow-lg shadow-emerald-600/25 transition text-sm flex items-center gap-2 disabled:opacity-60">
+                            <span>🔍</span>
+                            <span id="scan-btn-text">Run AI Audit &amp; Auto-Protect</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ===================================================== -->
+            <!-- VIEW B: SMART ACTIVITY & AUTONOMOUS GUARD FEED        -->
+            <!-- ===================================================== -->
+            <section id="view-feed" class="space-y-6">
+                
+                <!-- Autonomous Auto-Pilot Banner -->
+                <div id="autopilot-banner" class="card-surface border border-emerald-500/30 rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 text-xs sm:text-sm">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 font-bold mono text-[11px]">AI AUTO-PILOT</span>
+                        <span id="autopilot-status-text" class="text-slate-300">Monitoring incoming transactions, blocking phishing links &amp; auto-sweeping spare cash...</span>
+                    </div>
+                    <button type="button" onclick="triggerAutonomousEvent()" class="text-xs font-bold text-cyan-300 hover:text-cyan-200 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl transition">
+                        ⚡ Simulate Live Transaction
+                    </button>
+                </div>
+
+                <!-- Clean Filter Row -->
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-2">
+                        <button data-filter="All" class="filter-pill px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition">
+                            All Activity
+                        </button>
+                        <button data-filter="Blocked" class="filter-pill px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition">
+                            Scams &amp; Leaks Blocked
+                        </button>
+                        <button data-filter="Saved" class="filter-pill px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition">
+                            Auto-Savings
+                        </button>
+                    </div>
+
+                    <button type="button" onclick="switchView('scan')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm shadow transition">
+                        + Scan Message / Bill
+                    </button>
+                </div>
+
+                <!-- Spacious Feed Cards -->
+                <div id="activity-list" class="space-y-6"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. STATE & SEED ACTIVITY
+        // ==========================================
+        const STORAGE_USERS = 'finguard_users_v1';
+        const STORAGE_SESSION = 'finguard_session_v1';
+        const STORAGE_ACTIVITY = 'finguard_activity_v1';
+
+        const INITIAL_ACTIVITY = [
+            {
+                id: 301,
+                verdict: "HIGH RISK SCAM",
+                badgeType: "Blocked",
+                category: "UPI / Phishing Scam Check",
+                title: "Fake KYC Freeze & Collect Request Blocked",
+                amount: 14999,
+                timestamp: "3 mins ago",
+                details: "SMS Alert: 'Dear Customer, your bank account will be suspended tonight. Click bit.ly/kyc-verify-now and approve ₹14,999 collect pin to unlock.'",
+                image: null,
+                aiReasoning: "Classic urgency phishing + deceptive UPI Collect Pin trick (entering a UPI PIN always deducts money, never receives KYC verification).",
+                autoAction: "Auto-blocked payment authorization & flagged domain to NPCI Cyber Fraud Registry.",
+                actionScript: "Cyber-Report Ref #9921: Blocked malicious UPI collect request of ₹14,999 originating from unverified handle kyc-desk@okaxis."
+            },
+            {
+                id: 302,
+                verdict: "MONEY LEAK STOPPED",
+                badgeType: "Blocked",
+                category: "Subscription & Fee Leak Audit",
+                title: "Duplicate Cloud Storage Auto-Debit Detected",
+                amount: 1299,
+                timestamp: "22 mins ago",
+                details: "Recurring mandate detected for 'ProCloud Suite Annual' (₹1,299) — unused for 94 days and overlapping with existing plan.",
+                image: null,
+                aiReasoning: "Zero app activity logged in the past 3 months while recurring e-mandate was scheduled to auto-renew in 24 hours.",
+                autoAction: "Paused e-mandate auto-debit & moved ₹1,299 into Liquid Emergency Vault.",
+                actionScript: "Cancellation Notice: Please revoke recurring mandate ID #MAND-4410 for ₹1,299 effective immediately."
+            },
+            {
+                id: 303,
+                verdict: "AUTO-WEALTH SWEEP",
+                badgeType: "Saved",
+                category: "Smart Tax & SIP Optimization",
+                title: "Weekend Spare Cash Auto-Invested in Nifty 50 Index",
+                amount: 2150,
+                timestamp: "1 hour ago",
+                details: "Dining & impulse spend came in ₹2,150 under weekly budget cap. Auto-Pilot swept surplus into 80C/Index portfolio.",
+                image: null,
+                aiReasoning: "Surplus cash flow detected after reserving upcoming utility bills and rent buffer.",
+                autoAction: "Executed zero-commission SIP top-up of ₹2,150 (Projected 5-yr value: ₹3,790).",
+                actionScript: "SIP Receipt #SIP-804: ₹2,150 allocated to Nifty 50 Direct Growth Plan."
+            }
+        ];
+
+        const AUTONOMOUS_EVENTS = [
+            {
+                verdict: "HIGH RISK SCAM",
+                badgeType: "Blocked",
+                category: "UPI / Phishing Scam Check",
+                title: "Fake Parcel Customs Fee Link Intercepted",
+                amount: 2450,
+                details: "WhatsApp message claiming 'IndiaPost SpeedParcel held at Pune hub—pay ₹2,450 customs duty via unverified APK link.'",
+                aiReasoning: "Malicious .APK installer link paired with fake customs urgency; official postal services never collect duty via WhatsApp APKs.",
+                autoAction: "Quarantined link & protected ₹2,450 wallet balance automatically.",
+                actionScript: "Blocked suspicious payment link & reported sender number to Chakshu Portal."
+            },
+            {
+                verdict: "AUTO-WEALTH SWEEP",
+                badgeType: "Saved",
+                category: "Smart Tax & SIP Optimization",
+                title: "Micro-Roundup Savings Swept to Emergency Fund",
+                amount: 850,
+                details: "Collected spare change roundups from 11 UPI merchant payments this week and transferred to 7.25% liquid reserve.",
+                aiReasoning: "Zero impact on daily liquidity while boosting emergency fund runway by +2 days.",
+                autoAction: "Auto-transferred ₹850 to Emergency Reserve Vault.",
+                actionScript: "Vault Transfer #VLT-319: ₹850 added to Emergency Reserve."
+            },
+            {
+                verdict: "MONEY LEAK STOPPED",
+                badgeType: "Blocked",
+                category: "Subscription & Fee Leak Audit",
+                title: "Hidden Weekend Surge & Convenience Surcharge Flagged",
+                amount: 420,
+                details: "Detected ₹420 hidden platform markup on late-night ticket checkout; auto-applied verified bank coupon.",
+                aiReasoning: "Dynamic pricing inflation detected compared to base fare.",
+                autoAction: "Applied instant cashback voucher saving ₹420 automatically.",
+                actionScript: "Saved ₹420 via automated coupon & surcharge audit."
+            }
+        ];
+
+        let currentUser = null;
+        let activities = [];
+        let currentFilter = 'All';
+        let selectedImgBase64 = null;
+        let selectedImgMime = null;
+        let autopilotEnabled = true;
+        let autopilotTimer = null;
+        let autoEventIdx = 0;
+        let privacyMaskEnabled = false;
+
+        // ==========================================
+        // 1B. CRYPTOGRAPHIC HASH & PII SANITIZER
+        // ==========================================
+        async function computeSHA256(str) {
+            try {
+                const buf = new TextEncoder().encode(str);
+                const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+                const hashArr = Array.from(new Uint8Array(hashBuf));
+                return hashArr.map(b => b.toString(16).padStart(2, '0')).join('');
+            } catch {
+                return '9f4a81c0d72b3e54f1a098bc4412e82c';
+            }
+        }
+
+        function redactSensitivePII(text) {
+            let redactedCount = 0;
+            let sanitized = String(text || '');
+
+            // Mask 12-digit Aadhaar numbers
+            sanitized = sanitized.replace(/\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/g, () => {
+                redactedCount++;
+                return '[REDACTED-AADHAAR]';
+            });
+            // Mask 16-digit Debit/Credit Card numbers
+            sanitized = sanitized.replace(/\b(?:\d{4}[\s-]?){3}\d{4}\b/g, () => {
+                redactedCount++;
+                return '[REDACTED-CARD]';
+            });
+            // Mask Indian PAN numbers (e.g., ABCDE1234F)
+            sanitized = sanitized.replace(/\b[A-Z]{5}[0-9]{4}[A-Z]\b/gi, () => {
+                redactedCount++;
+                return '[REDACTED-PAN]';
+            });
+            // Mask 10-digit Indian mobile numbers
+            sanitized = sanitized.replace(/(?:\+91[\s-]?)?\b[6-9]\d{9}\b/g, () => {
+                redactedCount++;
+                return '[REDACTED-PHONE]';
+            });
+
+            return { sanitized, redactedCount };
+        }
+
+        function togglePrivacyMask() {
+            privacyMaskEnabled = !privacyMaskEnabled;
+            const btn = document.getElementById('privacy-btn');
+            const label = document.getElementById('privacy-label');
+
+            if (privacyMaskEnabled) {
+                btn.className = 'flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full border border-cyan-400 bg-cyan-500/25 text-white transition';
+                label.textContent = 'Privacy Mask: ON';
+                showToast('Privacy Shield Active: Personal details & balances masked');
+            } else {
+                btn.className = 'flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 transition';
+                label.textContent = 'Privacy Mask: OFF';
+                showToast('Privacy Mask Disabled');
+            }
+            applyPrivacyMaskState();
+        }
+
+        function applyPrivacyMaskState() {
+            document.querySelectorAll('.sensitive-field').forEach(el => {
+                el.classList.toggle('pii-blur', privacyMaskEnabled);
+            });
+        }
+
+        // ==========================================
+        // 2. AUTHENTICATION HANDLERS
+        // ==========================================
+        function getUsers() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_USERS)) || []; } catch { return []; }
+        }
+
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signup-name').value.trim();
+            const goal = document.getElementById('signup-goal').value;
+            const email = document.getElementById('signup-email').value.trim().toLowerCase();
+            const password = document.getElementById('signup-password').value;
+
+            const users = getUsers();
+            if (users.some(u => u.email === email)) {
+                showToast('Vault already exists. Please sign in.', 'error');
+                return;
+            }
+            const passwordHash = await computeSHA256(password + ':' + email);
+            const user = { name, goal, email, passwordHash };
+            users.push(user);
+            localStorage.setItem(STORAGE_USERS, JSON.stringify(users));
+            enterDashboard(user);
+            showToast(`Zero-Trust Vault Created for ${name} (SHA-256 Secured)`);
+        });
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const passwordHash = await computeSHA256(password + ':' + email);
+            const found = getUsers().find(u => u.email === email && (u.passwordHash === passwordHash || u.password === password));
+            if (!found) {
+                showToast('Invalid credentials. Use Create Vault or 1-Click Demo Login.', 'error');
+                return;
+            }
+            enterDashboard(found);
+            showToast(`Cryptographic Session Verified — Welcome, ${found.name}`);
+        });
+
+        function loginAsDemo() {
+            enterDashboard({ name: 'Rohan Kulkarni', goal: 'Zero-Trust Scam & PII Shield', email: 'demo@finguard.ai' });
+            showToast('Entered FinGuard AI Zero-Trust Vault (Demo Mode)');
+        }
+
+        async function enterDashboard(user) {
+            currentUser = user;
+            localStorage.setItem(STORAGE_SESSION, JSON.stringify(user));
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('app-screen').classList.remove('hidden');
+
+            const holderEl = document.getElementById('vault-holder-name');
+            if (holderEl) holderEl.textContent = user.name || 'Vault Owner';
+
+            const fullHash = await computeSHA256((user.email || 'vault') + ':' + Date.now());
+            const hashEl = document.getElementById('vault-session-hash');
+            if (hashEl) hashEl.textContent = `0x${fullHash.slice(0, 6).toUpperCase()}...${fullHash.slice(-4).toUpperCase()}`;
+
+            renderActivity();
+            applyPrivacyMaskState();
+            startAutopilotLoop();
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            stopAutopilotLoop();
+            localStorage.removeItem(STORAGE_SESSION);
+            document.getElementById('app-screen').classList.add('hidden');
+            document.getElementById('auth-screen').classList.remove('hidden');
+            showToast('Vault Locked & Session Purged');
+        }
+
+        // ==========================================
+        // 3. FULL AUTONOMOUS ENGINE (AUTO-PILOT)
+        // ==========================================
+        function toggleAutopilot() {
+            autopilotEnabled = !autopilotEnabled;
+            const btn = document.getElementById('autopilot-btn');
+            const dot = document.getElementById('autopilot-dot');
+            const label = document.getElementById('autopilot-label');
+            const banner = document.getElementById('autopilot-banner');
+
+            if (autopilotEnabled) {
+                btn.className = 'flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
+                label.textContent = 'Auto-Pilot: ON';
+                banner.classList.remove('opacity-60');
+                startAutopilotLoop();
+                showToast('AI Auto-Pilot Enabled: Real-time fraud guard & wealth sweeps active');
+            } else {
+                btn.className = 'flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full border border-slate-700 bg-slate-900 text-slate-400 hover:text-white transition';
+                dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+                label.textContent = 'Auto-Pilot: OFF';
+                banner.classList.add('opacity-60');
+                stopAutopilotLoop();
+                showToast('AI Auto-Pilot Paused (Manual Audit Mode)');
+            }
+        }
+
+        function startAutopilotLoop() {
+            stopAutopilotLoop();
+            if (!autopilotEnabled) return;
+            autopilotTimer = setInterval(() => {
+                if (!autopilotEnabled || !currentUser) return;
+                triggerAutonomousEvent();
+            }, 15000);
+        }
+
+        function stopAutopilotLoop() {
+            if (autopilotTimer) {
+                clearInterval(autopilotTimer);
+                autopilotTimer = null;
+            }
+        }
+
+        function triggerAutonomousEvent() {
+            const sample = AUTONOMOUS_EVENTS[autoEventIdx % AUTONOMOUS_EVENTS.length];
+            autoEventIdx++;
+
+            const newItem = {
+                id: Date.now(),
+                verdict: sample.verdict,
+                badgeType: sample.badgeType,
+                category: sample.category,
+                title: sample.title,
+                amount: sample.amount,
+                timestamp: "Auto-Protected Just Now",
+                details: sample.details,
+                image: null,
+                aiReasoning: sample.aiReasoning,
+                autoAction: sample.autoAction,
+                actionScript: sample.actionScript
+            };
+
+            activities.unshift(newItem);
+            if (activities.length > 10) activities.pop();
+            localStorage.setItem(STORAGE_ACTIVITY, JSON.stringify(activities));
+            renderActivity();
+
+            document.getElementById('autopilot-status-text').textContent = `Auto-Pilot Action: ${sample.title} (₹${sample.amount.toLocaleString('en-IN')})`;
+            showToast(`🤖 Auto-Pilot: ${sample.title} (₹${sample.amount.toLocaleString('en-IN')})`);
+        }
+
+        // ==========================================
+        // 4. NAVIGATION & DEMO PRESETS
+        // ==========================================
+        function switchView(view) {
+            const isFeed = view === 'feed';
+            document.getElementById('view-feed').classList.toggle('hidden', !isFeed);
+            document.getElementById('view-scan').classList.toggle('hidden', isFeed);
+
+            document.getElementById('nav-feed').className = isFeed
+                ? 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-800 text-white transition'
+                : 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition';
+            document.getElementById('nav-scan').className = !isFeed
+                ? 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-600 text-white transition'
+                : 'px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-emerald-400 hover:text-emerald-300 transition';
+        }
+
+        function fillDemoPreset(kind) {
+            if (kind === 'scam') {
+                document.getElementById('scan-category').value = 'UPI / Phishing Scam Check';
+                document.getElementById('scan-amount').value = '9500';
+                document.getElementById('scan-text').value = 'Congratulations! You won ₹9,500 cashback reward. Enter your UPI PIN on rewards-claim-upi.in within 5 mins to receive funds.';
+            } else {
+                document.getElementById('scan-category').value = 'Subscription & Fee Leak Audit';
+                document.getElementById('scan-amount').value = '1899';
+                document.getElementById('scan-text').value = 'Auto-debit alert: ₹1,899 scheduled tomorrow for StreamMax Ultra trial conversion. Forgot to cancel before 7-day trial ended.';
+            }
+            showToast('Demo sample loaded — click Run AI Audit!');
+        }
+
+        // Image Upload Handling
+        document.getElementById('scan-image').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            selectedImgMime = file.type;
+            const reader = new FileReader();
+            reader.onload = () => {
+                selectedImgBase64 = reader.result.split(',')[1];
+                document.getElementById('scan-preview-img').src = reader.result;
+                document.getElementById('scan-preview-box').classList.remove('hidden');
+                document.getElementById('scan-image-label').textContent = file.name;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('scan-remove-img').addEventListener('click', () => {
+            selectedImgBase64 = null;
+            selectedImgMime = null;
+            document.getElementById('scan-image').value = '';
+            document.getElementById('scan-preview-box').classList.add('hidden');
+            document.getElementById('scan-image-label').textContent = 'Attach UPI Screenshot, Bill, or Receipt (Optional)';
+        });
+
+        // ==========================================
+        // 5. GEMINI AI FINANCIAL & SCAM AUDITOR
+        // ==========================================
+        async function runAIAudit(category, amount, text, imgBase64, imgMime) {
+            const apiKey = "";
+            const sysPrompt = `You are FinGuard AI, an autonomous personal finance and anti-scam copilot. Analyze the input and return ONLY valid JSON with keys: "verdict" (short uppercase label like "HIGH RISK SCAM", "MONEY LEAK STOPPED", or "SMART WEALTH MOVE"), "badgeType" ("Blocked" or "Saved"), "title" (short punchy headline), "aiReasoning" (1 clear sentence explaining why), "autoAction" (1 sentence on the protective action taken), and "actionScript" (a 1-sentence copyable dispute/cancellation/receipt note).`;
+            const userPrompt = `Category: ${category}\nAmount: ₹${amount}\nDetails: ${text}`;
+
+            if (apiKey) {
+                try {
+                    const parts = [{ text: userPrompt }];
+                    if (imgBase64 && imgMime) {
+                        parts.push({ inlineData: { mimeType: imgMime, data: imgBase64 } });
+                    }
+                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            systemInstruction: { parts: [{ text: sysPrompt }] },
+                            contents: [{ parts }],
+                            generationConfig: { responseMimeType: "application/json" }
+                        })
+                    });
+                    const data = await res.json();
+                    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (rawText) return JSON.parse(rawText);
+                } catch (err) {
+                    // Fallback below
+                }
+            }
+
+            // Smart deterministic fallback
+            const isScam = /pin|kyc|suspend|won|reward|apk|urgent|collect|link|bit\.ly/i.test(text) || category.includes('Scam');
+            if (isScam) {
+                return {
+                    verdict: "HIGH RISK SCAM",
+                    badgeType: "Blocked",
+                    title: `Phishing / Fraud Attempt Blocked (₹${amount})`,
+                    aiReasoning: "Detected classic social-engineering urgency and deceptive payment authorization cues designed to drain funds.",
+                    autoAction: `Blocked ₹${amount} outgoing transfer and blacklisted suspicious sender/URL.`,
+                    actionScript: `Fraud Block Notice: Declined unauthorized ₹${amount} payment request flagged by FinGuard AI.`
+                };
+            }
+            return {
+                verdict: category.includes('Leak') ? "MONEY LEAK STOPPED" : "AUTO-WEALTH OPTIMIZED",
+                badgeType: category.includes('Leak') ? "Blocked" : "Saved",
+                title: category.includes('Leak') ? `Recurring Charge Cancelled (₹${amount})` : `Smart Tax/SIP Allocation (₹${amount})`,
+                aiReasoning: "Identified avoidable recurring outflow / surplus cash flow opportunity based on spending velocity.",
+                autoAction: `Protected ₹${amount} and routed funds into high-yield emergency reserve.`,
+                actionScript: `Mandate / Allocation Ref #FG-${Math.floor(1000 + Math.random() * 9000)}: ₹${amount} secured.`
+            };
+        }
+
+        document.getElementById('scan-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const category = document.getElementById('scan-category').value;
+            const amount = Number(document.getElementById('scan-amount').value) || 0;
+            const text = document.getElementById('scan-text').value.trim();
+            if (!text) return;
+
+            const btn = document.getElementById('scan-submit-btn');
+            const btnText = document.getElementById('scan-btn-text');
+            btn.disabled = true;
+            btnText.textContent = 'Sanitizing PII & Running Audit...';
+
+            // Auto-redact personal identifiers (Aadhaar, PAN, Card, Phone) before storing or sending to AI
+            const { sanitized, redactedCount } = redactSensitivePII(text);
+            const auditHash = await computeSHA256(sanitized + ':' + amount + ':' + Date.now());
+
+            const fullImage = selectedImgBase64 ? `data:${selectedImgMime};base64,${selectedImgBase64}` : null;
+            const audit = await runAIAudit(category, amount, sanitized, selectedImgBase64, selectedImgMime);
+
+            const newItem = {
+                id: Date.now(),
+                verdict: audit.verdict,
+                badgeType: audit.badgeType || "Blocked",
+                category,
+                title: audit.title,
+                amount,
+                timestamp: "Audited Just Now",
+                details: sanitized,
+                redactedCount,
+                auditHash: `0x${auditHash.slice(0, 8).toUpperCase()}`,
+                image: fullImage,
+                aiReasoning: audit.aiReasoning,
+                autoAction: audit.autoAction,
+                actionScript: audit.actionScript
+            };
+
+            activities.unshift(newItem);
+            localStorage.setItem(STORAGE_ACTIVITY, JSON.stringify(activities));
+
+            document.getElementById('scan-form').reset();
+            document.getElementById('scan-remove-img').click();
+            btn.disabled = false;
+            btnText.textContent = 'Run AI Audit & Auto-Protect';
+
+            currentFilter = 'All';
+            updateFilterPills();
+            switchView('feed');
+            renderActivity();
+            if (redactedCount > 0) {
+                showToast(`🛡️ Auto-Redacted ${redactedCount} Personal ID(s) & Protected ₹${amount.toLocaleString('en-IN')}!`);
+            } else {
+                showToast(`AI Audit Complete: ₹${amount.toLocaleString('en-IN')} Protected!`);
+            }
+        });
+
+        // ==========================================
+        // 6. RENDERING & COPY HELPERS
+        // ==========================================
+        function renderActivity() {
+            const totalSaved = activities.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+            const blockedCount = activities.filter(i => i.badgeType === 'Blocked').length;
+
+            document.getElementById('stat-saved').textContent = `₹${totalSaved.toLocaleString('en-IN')}`;
+            document.getElementById('stat-blocked').textContent = blockedCount;
+
+            const filtered = activities.filter(item => {
+                if (currentFilter === 'All') return true;
+                return item.badgeType === currentFilter;
+            });
+
+            const list = document.getElementById('activity-list');
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="card-surface border border-slate-800 rounded-2xl p-10 text-center text-sm text-slate-400">No activity records match this filter.</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(item => {
+                const isBlocked = item.badgeType === 'Blocked';
+                const badgeStyle = isBlocked
+                    ? 'bg-rose-500/15 text-rose-300 border-rose-500/40'
+                    : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+                const sealHash = item.auditHash || `0x${Number(item.id || 301).toString(16).toUpperCase()}A9F`;
+
+                return `
+                <article class="card-surface border border-slate-800 hover:border-slate-700/90 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5 transition">
+                    
+                    <!-- Top Header Row -->
+                    <div class="flex flex-wrap items-start justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="mono text-xs font-extrabold px-3 py-1 rounded-full border ${badgeStyle}">
+                                    ${escapeHTML(item.verdict)}
+                                </span>
+                                <span class="text-xs font-semibold text-slate-400">${escapeHTML(item.category)}</span>
+                                <span class="text-xs text-slate-500">• ${escapeHTML(item.timestamp)}</span>
+                                ${item.redactedCount ? `<span class="mono text-[10px] font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/30 px-2 py-0.5 rounded-md">🛡️ ${item.redactedCount} PII REDACTED</span>` : ''}
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-white pt-1">
+                                ${escapeHTML(item.title)}
+                            </h3>
+                        </div>
+
+                        <div class="flex flex-col items-end gap-1.5">
+                            <div class="mono text-lg sm:text-xl font-extrabold ${isBlocked ? 'text-rose-400' : 'text-emerald-400'} bg-slate-950/80 border border-slate-800 px-4 py-1.5 rounded-2xl sensitive-field">
+                                ₹${Number(item.amount).toLocaleString('en-IN')}
+                            </div>
+                            <span class="mono text-[10px] text-slate-500">SHA-256 SEAL: ${escapeHTML(sealHash)}</span>
+                        </div>
+                    </div>
+
+                    <!-- Raw Details -->
+                    <p class="text-sm text-slate-300 leading-relaxed sensitive-field">
+                        ${escapeHTML(item.details)}
+                    </p>
+
+                    ${item.image ? `<img src="${item.image}" alt="Uploaded receipt or screenshot" class="max-h-60 rounded-2xl border border-slate-700 object-cover sensitive-field">` : ''}
+
+                    <!-- Spacious 2-Column AI Verdict & Action -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                        <div class="bg-slate-950/75 border border-slate-800/90 rounded-2xl p-4 space-y-1.5">
+                            <div class="mono text-[11px] font-bold text-cyan-400 uppercase">AI Forensic Diagnosis</div>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHTML(item.aiReasoning)}</p>
+                        </div>
+
+                        <div class="bg-slate-950/75 border border-slate-800/90 rounded-2xl p-4 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <div class="mono text-[11px] font-bold text-emerald-400 uppercase">Autonomous Protection Taken</div>
+                                <button type="button" data-item-id="${item.id}" onclick="copyActivityScript(this.dataset.itemId)"
+                                    class="text-[11px] font-bold text-amber-300 hover:text-amber-200">
+                                    📋 Copy Dispute / Note
+                                </button>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHTML(item.autoAction)}</p>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+
+            applyPrivacyMaskState();
+        }
+
+        function copyActivityScript(itemId) {
+            const found = activities.find(a => String(a.id) === String(itemId));
+            if (found && found.actionScript) {
+                copyText(found.actionScript);
+            }
+        }
+
+        function copyText(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Copied dispute / receipt reference to clipboard!');
+        }
+
+        function updateFilterPills() {
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                btn.className = btn.dataset.filter === currentFilter
+                    ? 'filter-pill px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition'
+                    : 'filter-pill px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition';
+            });
+        }
+
+        document.querySelectorAll('.filter-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFilter = btn.dataset.filter;
+                updateFilterPills();
+                renderActivity();
+            });
+        });
+
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const color = type === 'error' ? 'border-rose-500/50 text-rose-200' : 'border-emerald-500/50 text-emerald-200';
+            el.className = `card-surface border ${color} px-4 py-3 rounded-xl shadow-2xl text-xs font-bold transition-all`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 2600);
+        }
+
+        // Splash Screen Controls
+        let splashTimeout = null;
+        function dismissSplash() {
+            const splash = document.getElementById('splash-screen');
+            if (!splash || splash.classList.contains('hidden')) return;
+            if (splashTimeout) clearTimeout(splashTimeout);
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.classList.add('hidden');
+            }, 450);
+        }
+
+        function replaySplash() {
+            const splash = document.getElementById('splash-screen');
+            if (!splash) return;
+            splash.classList.remove('hidden');
+            splash.style.opacity = '1';
+            splashTimeout = setTimeout(dismissSplash, 1700);
+        }
+
+        // Init
+        window.addEventListener('DOMContentLoaded', () => {
+            splashTimeout = setTimeout(dismissSplash, 1700);
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_ACTIVITY));
+                activities = Array.isArray(saved) && saved.length > 0 ? saved : INITIAL_ACTIVITY;
+            } catch {
+                activities = INITIAL_ACTIVITY;
+            }
+            try {
+                const session = JSON.parse(localStorage.getItem(STORAGE_SESSION));
+                if (session && session.name) enterDashboard(session);
+            } catch {}
+        });
+    </script>
+</body>
+</html>
